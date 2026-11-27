@@ -1,7 +1,7 @@
 
 Name:           blocksds-sdk
 Epoch:          1
-Version:        1.24.0
+Version:        1.25.0
 Release:        1%{?dist}
 Summary:        BlocksDS SDK and ARM toolchain targeting the Nintendo DS
 
@@ -19,8 +19,8 @@ License:        GPLv3+ and LGPLv2+ and MIT and CC0
 URL:            https://blocksds.skylyrac.net/
 
 Source0:	run.sh
-Source1:	download/binutils-2.45.1.tar.xz
-Source2:	download/blocksds-b903b4546936a0154f0decbbae137f7a2e9969a4.tar.xz
+Source1:	download/binutils-2.47.tar.xz
+Source2:	download/blocksds-da93ad5cda6f3aea01769959b3ef7b3c5dd93673.tar.xz
 Source3:	download/gcc-16.2.0.tar.xz
 Source4:	download/picolibc-1.8.12.tar.xz
 Source5:	patches/cross-thumb.txt
@@ -76,6 +76,9 @@ cp -r toolchain %{buildroot}/opt/blocksds-toolchain
 /opt/blocksds-toolchain/*
 
 %changelog
+* Thu Nov 26 2026 David Guillen Fandos <david@davidgf.net> - 1.25.0-1
+- Update to v1.25.0 (and binutils 2.47)
+
 * Wed Oct 07 2026 David Guillen Fandos <david@davidgf.net> - 1.24.0-1
 - Update to v1.24.0 (and GCC 16)
 

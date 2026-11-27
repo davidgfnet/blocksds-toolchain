@@ -7,9 +7,9 @@ set -e
 # It downloads any necessary sources and validates them.
 
 GCC_VER="16.2.0"
-BINUTILS_VER="2.45.1"
+BINUTILS_VER="2.47"
 PICOLIBC_VER="1.8.12"
-BLOCKSDS_VER="b903b4546936a0154f0decbbae137f7a2e9969a4"  # Ver 1.24.0
+BLOCKSDS_VER="da93ad5cda6f3aea01769959b3ef7b3c5dd93673"  # Ver 1.25.0
 
 BINUTILS_URL=(
   "https://ftp.gnu.org/gnu/binutils/binutils-${BINUTILS_VER}.tar.xz"
@@ -24,7 +24,7 @@ PICOLIBC_URL=(
 )
 BLOCKSDS_URL="https://codeberg.org/blocksds/sdk.git"
 
-BINUTILS_SUM="5fe101e6fe9d18fdec95962d81ed670fdee5f37e3f48f0bef87bddf862513aa5"
+BINUTILS_SUM="154ab23b60070e8f27013c22977f1129425d67d1e8acd6e13010e617811e4cff"
 GCC_SUM="e6738e29597f733270731aa90600f37ffdc045079dfc27ec7e8192cc81085c3e"
 PICOLIBC_SUM="64e8c412e1c40fa6eb1a72d2b5cdbcbfe6ceca4cbea454edbad54557ffc747fa"
 

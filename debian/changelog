@@ -1,3 +1,9 @@
+blocksds-sdk (1.25.0-1) resolute; urgency=low
+
+  * Update to version 1.25.0.
+
+ -- David Guillen Fandos <david@davidgf.net>  Thu, 26 Nov 2026 23:00:00 +0100
+
 blocksds-sdk (1.24.0-2) resolute; urgency=low
 
   * Update to version 1.24.0.
