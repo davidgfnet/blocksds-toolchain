@@ -33,6 +33,7 @@ jobs:
           path: |
             download/*
             patches/*
+            pkgs/**
             Makefile
             run.sh
             debian/*

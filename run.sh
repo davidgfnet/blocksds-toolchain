@@ -72,6 +72,38 @@ downfile "$GCC_SUM" "${GCC_URL[@]}"
 downfile "$PICOLIBC_SUM" "${PICOLIBC_URL[@]}"
 checkgit "blocksds-${BLOCKSDS_VER}" "$BLOCKSDS_URL" "$BLOCKSDS_VER"
 
+# Extra packages (see pkgs/README.md), built in file name order
+PKG_FILES=( $(ls pkgs/[0-9]*.sh | sort) )
+
+# Parses a git source "name::git+URL#commit=REV" (or #tag=REV)
+# Outputs "name URL REV"
+pkg_parse_git() {
+  local name="${1%%::*}"
+  local rest="${1#*::git+}"
+  local url="${rest%%#*}"
+  local rev="${rest#*#}"
+  rev="${rev#*=}"
+  echo "$name" "$url" "$rev"
+}
+
+pkg_download() {
+  (
+    source "$1"
+    for i in "${!source[@]}"; do
+      if [[ "${source[$i]}" == *::git+* ]]; then
+        read -r name url rev < <(pkg_parse_git "${source[$i]}")
+        checkgit "${name}-${rev}" "$url" "$rev"
+      else
+        downfile "${sha256sums[$i]}" ${source[$i]}
+      fi
+    done
+  )
+}
+
+for pkg in "${PKG_FILES[@]}"; do
+  pkg_download "$pkg"
+done
+
 if [ "$#" -gt 0 ]; then
   if [ "$1" == "download" ]; then
     exit 0   # Only download!
@@ -220,6 +252,50 @@ pushd build/blocksds-${BLOCKSDS_VER}
   BLOCKSDS=$PWD make -j`nproc`
   mkdir -p "${TOOLCHAIN_PATH}/blocksds"
   INSTALLDIR="${TOOLCHAIN_PATH}/blocksds" make install
+
+  # Install docs, examples, templates and tests (like the blocksds-docs package)
+  for d in docs examples templates tests; do
+    cp -aR "$d" "${TOOLCHAIN_PATH}/blocksds/"
+  done
 popd
 
 
+
+# Build and install the extra packages (see pkgs/README.md)
+export SYSROOT="${TOOLCHAIN_PATH}/arm-none-eabi"
+export BLOCKSDS="${TOOLCHAIN_PATH}/blocksds"
+export BLOCKSDSEXT="${BLOCKSDS}/external"
+export ARM_NONE_EABI_PATH="${TOOLCHAIN_PATH}/bin/"
+export DOWNLOAD_PATH="$(realpath download)"
+export patchdir="$(realpath pkgs/patches)"
+mkdir -p "${BLOCKSDSEXT}"
+
+pkg_build() {
+  (
+    source "$1"
+    export srcdir="$(realpath -m "build/pkgs/$(basename "$1" .sh)")"
+    echo "Building package ${pkgname} ${pkgver} ..."
+
+    rm -rf "$srcdir" && mkdir -p "$srcdir"
+    for i in "${!source[@]}"; do
+      if [[ "${source[$i]}" == *::git+* ]]; then
+        read -r name url rev < <(pkg_parse_git "${source[$i]}")
+        (cd "$srcdir" && tar xf "${DOWNLOAD_PATH}/${name}-${rev}.tar.xz" && mv "${name}-${rev}" "${name}")
+      else
+        local first=( ${source[$i]} )
+        (cd "$srcdir" && tar xf "${DOWNLOAD_PATH}/$(basename "${first[0]}")")
+      fi
+    done
+
+    # Each step starts in $srcdir (like makepkg does)
+    if declare -F prepare > /dev/null; then
+      (cd "$srcdir"; prepare)
+    fi
+    (cd "$srcdir"; build)
+    (cd "$srcdir"; package)
+  )
+}
+
+for pkg in "${PKG_FILES[@]}"; do
+  pkg_build "$pkg"
+done
