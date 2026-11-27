@@ -40,21 +40,32 @@ TOOLCHAIN_PATH=`realpath toolchain`
 # Setup env vars
 export PATH="${TOOLCHAIN_PATH}/bin:${PATH}"
 
+checksum() {
+  printf '%s  %s\n' "$1" "$2" | sha256sum --check
+}
+
 downfile() {
   file="$(basename "$2")"
   echo "$file"
-  if [ ! -f "download/$file" ]; then
-    for url in "${@:2}"; do
-      echo "Trying $url"
-      if wget -O "download/$file" "$url"; then
-        break
-      fi
-    done
+  if [ -f "download/$file" ]; then
+    if ! checksum "$1" "download/$file"; then
+      echo "Checksum error"
+      exit 1
+    fi
+    return 0
   fi
-  if ! (printf '%s  %s\n' "$1" "download/$file" | sha256sum --check); then
-    echo "Checksum error"
-    exit 1
-  fi
+  # Try all mirrors until one gives us a file with the right checksum (some
+  # mirrors return error/captcha pages with a 200 status code)
+  for url in "${@:2}"; do
+    echo "Trying $url"
+    if wget -O "download/$file" "$url" && checksum "$1" "download/$file"; then
+      return 0
+    fi
+    echo "Download failed or wrong checksum, trying next mirror"
+    rm -f "download/$file"
+  done
+  echo "Checksum error"
+  exit 1
 }
 
 checkgit() {
