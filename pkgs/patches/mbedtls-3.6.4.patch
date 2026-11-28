@@ -1,5 +1,5 @@
 diff --git a/include/mbedtls/mbedtls_config.h b/include/mbedtls/mbedtls_config.h
-index d283136..4e31b2b 100644
+index d283136..6800838 100644
 --- a/include/mbedtls/mbedtls_config.h
 +++ b/include/mbedtls/mbedtls_config.h
 @@ -540,7 +540,7 @@
@@ -29,6 +29,15 @@ index d283136..4e31b2b 100644
  
  /**
   * \def MBEDTLS_SHA256_SMALLER
+@@ -2267,7 +2267,7 @@
+  *
+  * Uncomment to enable trusted certificate callbacks.
+  */
+-//#define MBEDTLS_X509_TRUSTED_CERTIFICATE_CALLBACK
++#define MBEDTLS_X509_TRUSTED_CERTIFICATE_CALLBACK
+ 
+ /**
+  * \def MBEDTLS_X509_REMOVE_INFO
 @@ -3773,7 +3773,7 @@
   *
   * Module:  library/timing.c
