@@ -35,11 +35,13 @@ Source12:	download/mbedtls-3.6.4-easy-make-lib.tar.bz2
 Source13:	download/gbajpeg-2c2133fabe9c.tar.xz
 Source14:	download/libdsf-v0.2.0.tar.xz
 Source15:	download/curl-8.16.0.tar.xz
+Source16:	download/tinyxml2-11.0.0.tar.gz
 Source20:	pkgs/010_zlib.sh
 Source21:	pkgs/100_mbedtls.sh
 Source22:	pkgs/110_gbajpeg.sh
 Source23:	pkgs/120_libdsf.sh
 Source24:	pkgs/200_libcurl.sh
+Source25:	pkgs/130_tinyxml2.sh
 Source30:	pkgs/patches/mbedtls-3.6.4.patch
 
 
@@ -90,8 +92,8 @@ mkdir -p download/ patches/ pkgs/patches/
 cp %{SOURCE0} .
 cp %{SOURCE1} %{SOURCE2} %{SOURCE3} %{SOURCE4} download/
 cp %{SOURCE5} %{SOURCE6} %{SOURCE7} %{SOURCE8} %{SOURCE9} %{SOURCE10} patches/
-cp %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} download/
-cp %{SOURCE20} %{SOURCE21} %{SOURCE22} %{SOURCE23} %{SOURCE24} pkgs/
+cp %{SOURCE11} %{SOURCE12} %{SOURCE13} %{SOURCE14} %{SOURCE15} %{SOURCE16} download/
+cp %{SOURCE20} %{SOURCE21} %{SOURCE22} %{SOURCE23} %{SOURCE24} %{SOURCE25} pkgs/
 cp %{SOURCE30} pkgs/patches/
 
 %build
